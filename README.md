@@ -8,11 +8,7 @@
 
 
 <!-- TARGET-IDENTITY-START -->
-<p align="center">
-  <img src="assets/artist_concept.webp" alt="Artist's interpretation of WASP-17 b near its host star" width="900">
-</p>
-
-<p align="center"><em>AI-generated artist's interpretation informed by the measured system properties; not a direct image.</em></p>
+**Analysis figure:** [Quantitative observational-analysis diagnostic](figures/wasp17b_published_spectrum.png).
 
 **Inflated hot Jupiter · dayside emission · JWST + TESS**
 
