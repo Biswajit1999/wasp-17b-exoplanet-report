@@ -1,0 +1,302 @@
+{
+  "inputBlobs": [
+    "4c6e4cdee1db4c0d6c1337c1b48715fdacedcc4c",
+    "7a96e510e8739702b2dfbfe111ed4b25f61cb9bb",
+    "e87cbb8e8196f4c50013f7dbcf0d20e21380247f"
+  ],
+  "checks": [
+    "native wavelength bins retained",
+    "signed flux retained",
+    "synthetic linear continuum plus 200 ppm band recovered"
+  ],
+  "reductions": [
+    {
+      "pipeline": "transitspectroscopy",
+      "sourceRows": 155,
+      "baseline": {
+        "n": 39,
+        "nBand": 10,
+        "shift": 0,
+        "rho": 0,
+        "contrastPpm": -74.00363796933574,
+        "conditionalSigmaPpm": 16.11501614824339,
+        "z": -4.592216184493397
+      },
+      "sensitivity": [
+        {
+          "n": 39,
+          "nBand": 11,
+          "shift": -0.025,
+          "rho": 0,
+          "contrastPpm": -53.00961380151714,
+          "conditionalSigmaPpm": 15.227066275980372,
+          "z": -3.481275568172714
+        },
+        {
+          "n": 39,
+          "nBand": 11,
+          "shift": -0.025,
+          "rho": 0.3,
+          "contrastPpm": -45.666251029569615,
+          "conditionalSigmaPpm": 18.319005848957335,
+          "z": -2.4928345678850694
+        },
+        {
+          "n": 39,
+          "nBand": 11,
+          "shift": -0.025,
+          "rho": 0.6,
+          "contrastPpm": -37.284750397597726,
+          "conditionalSigmaPpm": 20.137085346352997,
+          "z": -1.8515465250461542
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0,
+          "rho": 0,
+          "contrastPpm": -74.00363796933574,
+          "conditionalSigmaPpm": 16.11501614824339,
+          "z": -4.592216184493397
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0,
+          "rho": 0.3,
+          "contrastPpm": -62.91942350068849,
+          "conditionalSigmaPpm": 19.13079045344777,
+          "z": -3.288908717796817
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0,
+          "rho": 0.6,
+          "contrastPpm": -52.994331318665694,
+          "conditionalSigmaPpm": 20.81308012855109,
+          "z": -2.546203204492007
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0.025,
+          "rho": 0,
+          "contrastPpm": -123.03243785671084,
+          "conditionalSigmaPpm": 17.009463651252883,
+          "z": -7.233175623832708
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0.025,
+          "rho": 0.3,
+          "contrastPpm": -121.94637429946421,
+          "conditionalSigmaPpm": 20.15792276352845,
+          "z": -6.04955062731467
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0.025,
+          "rho": 0.6,
+          "contrastPpm": -122.3774949620214,
+          "conditionalSigmaPpm": 22.06759952167245,
+          "z": -5.54557349302244
+        }
+      ]
+    },
+    {
+      "pipeline": "Ahsoka",
+      "sourceRows": 151,
+      "baseline": {
+        "n": 39,
+        "nBand": 10,
+        "shift": 0,
+        "rho": 0,
+        "contrastPpm": -99.9064129082148,
+        "conditionalSigmaPpm": 17.054357554926106,
+        "z": -5.858116471784485
+      },
+      "sensitivity": [
+        {
+          "n": 39,
+          "nBand": 11,
+          "shift": -0.025,
+          "rho": 0,
+          "contrastPpm": -94.80208528068192,
+          "conditionalSigmaPpm": 16.07950738681378,
+          "z": -5.895832689403512
+        },
+        {
+          "n": 39,
+          "nBand": 11,
+          "shift": -0.025,
+          "rho": 0.3,
+          "contrastPpm": -92.29308829476193,
+          "conditionalSigmaPpm": 19.549400742868837,
+          "z": -4.721018792784648
+        },
+        {
+          "n": 39,
+          "nBand": 11,
+          "shift": -0.025,
+          "rho": 0.6,
+          "contrastPpm": -89.9481299280871,
+          "conditionalSigmaPpm": 21.75810413390057,
+          "z": -4.134005857060953
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0,
+          "rho": 0,
+          "contrastPpm": -99.9064129082148,
+          "conditionalSigmaPpm": 17.054357554926106,
+          "z": -5.858116471784485
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0,
+          "rho": 0.3,
+          "contrastPpm": -91.58471863728903,
+          "conditionalSigmaPpm": 20.74612954881859,
+          "z": -4.414544815300472
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0,
+          "rho": 0.6,
+          "contrastPpm": -84.4642384703079,
+          "conditionalSigmaPpm": 23.28780903948847,
+          "z": -3.6269723067156865
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0.025,
+          "rho": 0,
+          "contrastPpm": -119.70807055491935,
+          "conditionalSigmaPpm": 17.688793607703666,
+          "z": -6.767452501836256
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0.025,
+          "rho": 0.3,
+          "contrastPpm": -119.31651344137833,
+          "conditionalSigmaPpm": 21.03240986508382,
+          "z": -5.6729834672657855
+        },
+        {
+          "n": 39,
+          "nBand": 10,
+          "shift": 0.025,
+          "rho": 0.6,
+          "contrastPpm": -121.9605046098205,
+          "conditionalSigmaPpm": 23.009385166628505,
+          "z": -5.300467775501669
+        }
+      ]
+    },
+    {
+      "pipeline": "supreme-SPOON",
+      "sourceRows": 152,
+      "baseline": {
+        "n": 38,
+        "nBand": 10,
+        "shift": 0,
+        "rho": 0,
+        "contrastPpm": -92.50212216882582,
+        "conditionalSigmaPpm": 17.907080214524406,
+        "z": -5.1656730779481
+      },
+      "sensitivity": [
+        {
+          "n": 38,
+          "nBand": 11,
+          "shift": -0.025,
+          "rho": 0,
+          "contrastPpm": -65.0651249714282,
+          "conditionalSigmaPpm": 16.59229679701063,
+          "z": -3.921405563523354
+        },
+        {
+          "n": 38,
+          "nBand": 11,
+          "shift": -0.025,
+          "rho": 0.3,
+          "contrastPpm": -57.4833627691608,
+          "conditionalSigmaPpm": 19.738066947957254,
+          "z": -2.9123096461636995
+        },
+        {
+          "n": 38,
+          "nBand": 11,
+          "shift": -0.025,
+          "rho": 0.6,
+          "contrastPpm": -50.037693346222646,
+          "conditionalSigmaPpm": 21.31302951870114,
+          "z": -2.34775132753028
+        },
+        {
+          "n": 38,
+          "nBand": 10,
+          "shift": 0,
+          "rho": 0,
+          "contrastPpm": -92.50212216882582,
+          "conditionalSigmaPpm": 17.907080214524406,
+          "z": -5.1656730779481
+        },
+        {
+          "n": 38,
+          "nBand": 10,
+          "shift": 0,
+          "rho": 0.3,
+          "contrastPpm": -85.16431490735391,
+          "conditionalSigmaPpm": 21.47634360540313,
+          "z": -3.9654941489168496
+        },
+        {
+          "n": 38,
+          "nBand": 10,
+          "shift": 0,
+          "rho": 0.6,
+          "contrastPpm": -76.29816829894236,
+          "conditionalSigmaPpm": 23.473150401335708,
+          "z": -3.2504443159279
+        },
+        {
+          "n": 38,
+          "nBand": 9,
+          "shift": 0.025,
+          "rho": 0,
+          "contrastPpm": -105.4829939622134,
+          "conditionalSigmaPpm": 18.711704943214052,
+          "z": -5.637273261967913
+        },
+        {
+          "n": 38,
+          "nBand": 9,
+          "shift": 0.025,
+          "rho": 0.3,
+          "contrastPpm": -97.1863409344135,
+          "conditionalSigmaPpm": 22.28385944402937,
+          "z": -4.36128854512467
+        },
+        {
+          "n": 38,
+          "nBand": 9,
+          "shift": 0.025,
+          "rho": 0.6,
+          "contrastPpm": -87.82270747115568,
+          "conditionalSigmaPpm": 24.50216020557905,
+          "z": -3.584284272664203
+        }
+      ]
+    }
+  ]
+}

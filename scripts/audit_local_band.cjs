@@ -1,0 +1,15 @@
+// WASP-17 b: local 1.4 micron band contrast, native bins, no resampling or coadding reductions.
+// Run node scripts/audit_local_band.cjs
+// Primary source: doi:10.3847/1538-3881/ad97bf; data doi:10.5281/zenodo.14003330.
+// Literature checked 2026-12-22: published water detection uses atmospheric retrievals.
+// This is a descriptive local linear-continuum contrast (1.15-1.70 um, band 1.35-1.50 um),
+// not a molecular identification. All reductions share one eclipse; no combined significance.
+// Sensitivity to shifted band and assumed within-spectrum exponential correlation, not measured covariance.
+// Coding assistance; synthetic recovery and real-data execution performed separately.
+function analyze(texts){
+function load(t,i){return t.trim().split(/\r?\n/).filter(x=>x.trim()&&!x.trim().startsWith("#")).map(l=>{const x=l.trim().split(/\s+/).map(Number);return {w:x[0],y:x[i===1?2:1]*(i===0?1e6:1),s:x[i===1?3:2]*(i===0?1e6:1)}}).filter(x=>Number.isFinite(x.w)&&Number.isFinite(x.y)&&x.s>0).sort((a,b)=>a.w-b.w)}
+function solve(A,b){let z=A.map((r,i)=>[...r,b[i]]),n=b.length;for(let k=0;k<n;k++){let m=k;for(let j=k+1;j<n;j++)if(Math.abs(z[j][k])>Math.abs(z[m][k]))m=j;[z[k],z[m]]=[z[m],z[k]];let p=z[k][k];if(Math.abs(p)<1e-15)throw Error("singular matrix");for(let j=k;j<=n;j++)z[k][j]/=p;for(let i=0;i<n;i++)if(i!==k){let q=z[i][k];for(let j=k;j<=n;j++)z[i][j]-=q*z[k][j]}}return z.map(r=>r[n])}
+function fit(data,shift=0,rho=0){const rows=data.filter(x=>x.w>=1.15&&x.w<=1.70).map(x=>({...x,band:Number(x.w>=1.35+shift&&x.w<=1.50+shift)}));const n=rows.length;const X=rows.map(x=>[1,x.w-1.425,x.band]);const cov=rows.map((x,i)=>rows.map((y,j)=>x.s*y.s*(i===j?1:rho*Math.exp(-Math.abs(x.w-y.w)/.025))));const y=rows.map(x=>x.y),iy=solve(cov,y),ix=[0,1,2].map(k=>solve(cov,X.map(r=>r[k])));const normal=ix.map(col=>[0,1,2].map(k=>col.reduce((s,v,i)=>s+v*X[i][k],0)));const rhs=[0,1,2].map(k=>iy.reduce((s,v,i)=>s+v*X[i][k],0));const b=solve(normal,rhs),variance=solve(normal,[0,0,1])[2];return {n,nBand:rows.filter(x=>x.band).length,shift,rho,contrastPpm:b[2],conditionalSigmaPpm:Math.sqrt(variance),z:b[2]/Math.sqrt(variance)}}
+const all=texts.map(load);const synthetic=Array.from({length:56},(_,i)=>({w:1.15+i*.01,y:100+50*(1.15+i*.01-1.425)+200*Number(1.15+i*.01>=1.35&&1.15+i*.01<=1.5),s:10}));if(Math.abs(fit(synthetic).contrastPpm-200)>1e-8)throw Error("injected contrast mismatch");const labels=["transitspectroscopy","Ahsoka","supreme-SPOON"];return {checks:["native wavelength bins retained","signed flux retained","synthetic linear continuum plus 200 ppm band recovered"],reductions:all.map((rows,i)=>({pipeline:labels[i],sourceRows:rows.length,baseline:fit(rows),sensitivity:[-.025,0,.025].flatMap(shift=>[0,.3,.6].map(rho=>fit(rows,shift,rho)))}))}}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path");console.log(JSON.stringify(analyze(["data/spectra/transitspectroscopy_reduction_negative.dat","data/spectra/ahsoka_reduction.dat","data/spectra/supreme_spoon_reduction.dat"].map(p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8"))),null,2));}
+module.exports={analyze};
